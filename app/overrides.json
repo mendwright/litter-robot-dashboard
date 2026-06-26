@@ -1,0 +1,3 @@
+{
+  "_comment": "Manual attribution overrides (your source of truth — Whisker's API does not expose in-app corrections). event_id -> {\"cat\": \"Name\"} | {\"cat\": \"\"} for unidentified | {\"ignore\": true} for not-a-real-visit. Easiest to curate from the dashboard's 'check video & confirm' panel, which writes here."
+}

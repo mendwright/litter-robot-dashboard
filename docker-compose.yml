@@ -1,0 +1,18 @@
+services:
+  litter-robot-dashboard:
+    build: ./app
+    image: litter-robot-dashboard
+    container_name: litter-robot-dashboard
+    restart: unless-stopped
+    ports:
+      - "8847:8847"
+    env_file:
+      - .env                       # WHISKER_USERNAME / WHISKER_PASSWORD (see .env.example)
+    environment:
+      - TZ=America/Los_Angeles
+      - DATA_DIR=/data
+      - PORT=8847
+      - COLLECT_INTERVAL_SEC=3600  # re-pull from Whisker hourly
+      # - PET_WEIGHT_VETO={"Smokey": 9.5}   # optional, see .env.example
+    volumes:
+      - ./data:/data               # CSV logs + generated dashboard.html persist here
